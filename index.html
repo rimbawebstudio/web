@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rimba WebStudio — Jasa Pembuatan Website Company Profile, E-Commerce & Undangan Digital</title>
-  <meta name="description" content="Rimba WebStudio menyediakan jasa pembuatan website Company Profile, E-Commerce, dan Undangan Digital (nikahan, sunatan, acara keluarga) yang cepat dan responsif." />
+  <title>Rimba WebStudio — Laman Perusahaan/Organisasi, Toko/Jasa Online & Undangan</title>
+  <meta name="description" content="Rimba WebStudio membuat Laman Perusahaan/Organisasi, Laman Toko/Penyedia Jasa Online, dan Undangan digital yang cepat dan responsif." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,8 +19,8 @@
           },
           colors: {
             brand: {
-              dark: '#090d16',
-              card: '#111827',
+              dark: '#0b1324',
+              card: '#111d34',
             }
           }
         }
@@ -28,18 +28,18 @@
     }
   </script>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-brand-dark dark:text-slate-100 transition-colors duration-300 font-sans antialiased">
+<body class="bg-sky-50/40 text-slate-800 dark:bg-brand-dark dark:text-slate-100 transition-colors duration-300 font-sans antialiased">
 
   <!-- Navbar Sticky -->
-  <header class="sticky top-0 z-50 bg-white/95 dark:bg-brand-card/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-brand-card/95 backdrop-blur-md border-b border-sky-200/70 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-24">
-        <!-- Logo Diperbesar -->
+      <div class="flex items-center justify-between h-28">
+        <!-- Logo Kiri Atas Diperbesar -->
         <button type="button" onclick="showPage('home')" class="flex items-center gap-3 focus:outline-none py-1">
           <img src="assets/logo.png" alt="Rimba WebStudio"
-               class="h-16 md:h-20 w-auto object-contain rounded-lg transition-transform hover:scale-[1.02]"
+               class="h-20 md:h-24 w-auto object-contain rounded-xl transition-transform hover:scale-[1.03]"
                onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');" />
-          <span id="logo-fallback" class="hidden font-extrabold text-2xl tracking-tight text-blue-700 dark:text-sky-400">
+          <span id="logo-fallback" class="hidden font-extrabold text-2xl md:text-3xl tracking-tight text-sky-600 dark:text-sky-300">
             Rimba <span class="text-slate-900 dark:text-white">WebStudio</span>
           </span>
         </button>
@@ -47,16 +47,16 @@
         <!-- Desktop Nav -->
         <nav class="hidden md:flex items-center gap-2" aria-label="Navigasi Utama">
           <button type="button" id="nav-home" onclick="showPage('home')"
-                  class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-blue-700 text-white shadow-sm">
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-sky-600 text-white shadow-sm">
             Beranda & Layanan
           </button>
           <button type="button" id="nav-portfolio" onclick="showPage('portfolio')"
-                  class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800">
             Portofolio & Kontak
           </button>
           <div class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1"></div>
           <button type="button" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode"
-                  class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-sky-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                  class="p-2.5 rounded-xl bg-sky-50 dark:bg-slate-800 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-slate-700 transition-colors">
             <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
             </svg>
@@ -69,7 +69,7 @@
         <!-- Mobile Menu Buttons -->
         <div class="flex md:hidden items-center gap-2">
           <button type="button" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode"
-                  class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-sky-300">
+                  class="p-2.5 rounded-xl bg-sky-50 dark:bg-slate-800 text-sky-700 dark:text-sky-300">
             <svg id="icon-moon-mobile" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
             </svg>
@@ -78,7 +78,7 @@
             </svg>
           </button>
           <button type="button" onclick="toggleMobileMenu()" aria-label="Buka Menu" aria-expanded="false" id="mobile-menu-btn"
-                  class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                  class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
@@ -89,11 +89,11 @@
       <!-- Mobile Dropdown -->
       <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3">
         <button type="button" id="mnav-home" onclick="showPage('home'); toggleMobileMenu(false);"
-                class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-700 text-white">
+                class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 text-white">
           Beranda & Layanan
         </button>
         <button type="button" id="mnav-portfolio" onclick="showPage('portfolio'); toggleMobileMenu(false);"
-                class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800">
           Portofolio & Kontak
         </button>
       </div>
@@ -105,33 +105,33 @@
 
     <!-- ==================== HALAMAN 1: BERANDA & LAYANAN ==================== -->
     <section id="page-home" class="space-y-20">
-      <!-- Hero Section -->
-      <div class="relative overflow-hidden rounded-[2rem] bg-white dark:bg-brand-card border border-slate-200/90 dark:border-slate-800 p-8 sm:p-12 lg:p-14 shadow-sm">
+      <!-- Hero Section (Nuansa Lebih Terang) -->
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-white via-sky-50/90 to-blue-100/70 dark:from-brand-card dark:via-slate-900 dark:to-sky-950/60 border border-sky-200/80 dark:border-sky-900/60 p-8 sm:p-12 lg:p-14 shadow-sm">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/70 dark:border-blue-800/70 text-blue-700 dark:text-sky-300 text-xs sm:text-sm font-semibold">
-              <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-sky-400"></span>
-              Company Profile, E-Commerce & Undangan Digital
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100/90 dark:bg-sky-900/60 border border-sky-300/70 dark:border-sky-700/70 text-sky-700 dark:text-sky-200 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-sky-500 dark:bg-sky-300"></span>
+              Laman Perusahaan/Organisasi • Toko / Penyedia Jasa Online • Undangan
             </div>
             <h1 class="text-3xl sm:text-5xl font-extrabold leading-[1.15] tracking-tight text-slate-900 dark:text-white">
-              Wujudkan Website Profesional untuk Brand & Momen Spesial Anda
+              Website Bisnis atau Undangan?
+              <span class="block mt-1 bg-gradient-to-r from-sky-600 via-blue-500 to-cyan-500 dark:from-sky-300 dark:via-cyan-200 dark:to-blue-300 bg-clip-text text-transparent">
+                Kami Rancang Sesuai Keinginan Anda. Langsung Online!!
+              </span>
             </h1>
-            <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
-              <strong>Rimba WebStudio</strong> merancang dan mengembangkan website cepat, responsif, dan berstandar modern—mulai dari profil organisasi, toko online, hingga undangan resepsi digital.
+            <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              <strong>Rimba WebStudio</strong> membantu Anda membuat website yang rapi, cepat, dan mudah diakses di HP maupun laptop dengan harga kompetitif.
             </p>
             <div class="flex flex-wrap gap-3.5 pt-2">
               <button type="button" onclick="showPage('portfolio')"
-                      class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold transition-all shadow-sm">
+                      class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold transition-all shadow-sm">
                 Lihat Portofolio
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
                 </svg>
               </button>
               <a href="https://wa.me/6281360038197" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold border border-slate-200 dark:border-slate-700 transition-all">
-                <svg class="w-4 h-4 text-blue-700 dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>
-                </svg>
+                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/90 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 text-sky-700 dark:text-sky-200 font-semibold border border-sky-200 dark:border-slate-700 transition-all">
                 Konsultasi WhatsApp
               </a>
             </div>
@@ -139,47 +139,35 @@
 
           <!-- Highlight Panel -->
           <div class="lg:col-span-5 space-y-4">
-            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800">
+            <div class="p-6 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-sky-200/80 dark:border-slate-800">
               <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider mb-4">
                 <span>Fokus Pengembangan</span>
-                <span class="text-blue-700 dark:text-sky-400">2026</span>
+                <span class="text-sky-600 dark:text-sky-300">2026</span>
               </div>
               <div class="space-y-3">
-                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-brand-card border border-slate-200/70 dark:border-slate-800">
-                  <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
-                    </svg>
-                  </div>
+                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-sky-50/70 dark:bg-brand-card border border-sky-200/60 dark:border-slate-800">
+                  <div class="w-10 h-10 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0 font-bold">01</div>
                   <div>
-                    <div class="font-bold text-sm text-slate-900 dark:text-white">Company / Organisation Profile</div>
-                    <div class="text-xs text-slate-500 dark:text-slate-400">Lembaga, NGO, Firma & Perusahaan</div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white">Laman Perusahaan/Organisasi</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Profil lembaga, yayasan, firma & usaha</div>
                   </div>
                 </div>
-                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-brand-card border border-slate-200/70 dark:border-slate-800">
-                  <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
-                    </svg>
-                  </div>
+                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-sky-50/70 dark:bg-brand-card border border-sky-200/60 dark:border-slate-800">
+                  <div class="w-10 h-10 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0 font-bold">02</div>
                   <div>
-                    <div class="font-bold text-sm text-slate-900 dark:text-white">E-Commerce / Toko Online</div>
-                    <div class="text-xs text-slate-500 dark:text-slate-400">Katalog Modern & Checkout Cepat</div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white">Laman Toko / Penyedia Jasa Online</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Katalog produk, layanan & order cepat</div>
                   </div>
                 </div>
-                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-brand-card border border-slate-200/70 dark:border-slate-800">
-                  <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
-                    </svg>
-                  </div>
+                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-sky-50/70 dark:bg-brand-card border border-sky-200/60 dark:border-slate-800">
+                  <div class="w-10 h-10 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0 font-bold">03</div>
                   <div>
-                    <div class="font-bold text-sm text-slate-900 dark:text-white">Undangan Digital / Resepsi</div>
-                    <div class="text-xs text-slate-500 dark:text-slate-400">Pernikahan, Khitanan / Sunatan & Acara</div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white">Undangan</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Pernikahan, kawinan, sunatan & acara</div>
                   </div>
                 </div>
               </div>
-              <div class="mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <div class="mt-4 pt-4 border-t border-sky-200/70 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span>Dukungan Teknis Resmi</span>
                 <span class="font-semibold text-slate-800 dark:text-slate-200">support@webrimba.my.id</span>
               </div>
@@ -188,206 +176,109 @@
         </div>
       </div>
 
-      <!-- 4 Keunggulan -->
-      <div>
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-sky-400">Standar Kualitas</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Mengapa Memilih Rimba WebStudio?</h2>
-          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">Kami memadukan estetika desain yang bersih dengan performa teknis yang ringan dan handal.</p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="group p-6 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/60 transition-all shadow-sm">
-            <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center mb-5 group-hover:bg-blue-700 group-hover:text-white transition-colors">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/>
-              </svg>
-            </div>
-            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Desain Responsif</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Tampilan proporsional dan nyaman diakses di ponsel, tablet, maupun layar desktop.</p>
-          </div>
-
-          <div class="group p-6 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/60 transition-all shadow-sm">
-            <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center mb-5 group-hover:bg-blue-700 group-hover:text-white transition-colors">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>
-              </svg>
-            </div>
-            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Cepat & SEO-Friendly</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Struktur kode ringan dan ramah mesin pencari agar mudah ditemukan calon klien.</p>
-          </div>
-
-          <div class="group p-6 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/60 transition-all shadow-sm">
-            <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center mb-5 group-hover:bg-blue-700 group-hover:text-white transition-colors">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"/>
-              </svg>
-            </div>
-            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Mudah Dikelola</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Konten teks, gambar, katalog produk, hingga detail acara mudah diperbarui.</p>
-          </div>
-
-          <div class="group p-6 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/60 transition-all shadow-sm">
-            <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center mb-5 group-hover:bg-blue-700 group-hover:text-white transition-colors">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
-              </svg>
-            </div>
-            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Dukungan Penuh</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Pendampingan teknis dan maintenance melalui <strong>support@webrimba.my.id</strong>.</p>
-          </div>
-        </div>
-      </div>
-
       <!-- 3 Paket Layanan -->
       <div>
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-sky-400">Layanan Utama</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Fokus Layanan Kami</h2>
-          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">Pengembangan terarah untuk tiga kategori website dengan penawaran harga kompetitif.</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-300">Layanan Utama</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Pilih Jenis Website Anda</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">Semua paket dirancang responsif dengan harga kompetitif.</p>
         </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <!-- Layanan 1 -->
-          <div class="relative p-8 rounded-3xl bg-white dark:bg-brand-card border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div class="p-8 rounded-3xl bg-white dark:bg-brand-card border border-sky-200/70 dark:border-slate-800 shadow-sm flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-6">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
-                  </svg>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-sky-300 text-xs font-bold">
-                  Harga kompetitif
-                </span>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold">Harga kompetitif</span>
               </div>
-              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">Company / Organisation Profile</h3>
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">Laman Perusahaan/Organisasi</h3>
               <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                Cocok untuk perusahaan, lembaga/NGO, firma konsultan, dan organisasi yang membutuhkan identitas digital profesional.
+                Untuk perusahaan, lembaga, NGO, firma, dan organisasi yang butuh profil resmi dan mudah dipercaya.
               </p>
               <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300 mb-8">
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                  <span>Halaman Profil, Visi Misi, Program & Tim</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                  <span>Integrasi Formulir Kontak & WhatsApp</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                  <span>Dukungan Multi-Bahasa (ID / EN Opsional)</span>
-                </li>
+                <li>• Profil, visi misi, program kerja & struktur</li>
+                <li>• Formulir kontak & tombol WhatsApp</li>
+                <li>• Dukungan multi-bahasa (ID / EN opsional)</li>
               </ul>
             </div>
-            <button type="button" onclick="selectServiceAndGo('Company / Organisation Profile')"
-                    class="w-full py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold transition-colors shadow-sm">
-              Pesan Company Profile
+            <button type="button" onclick="selectServiceAndGo('Laman Perusahaan/Organisasi')"
+                    class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold transition-colors">
+              Pesan Laman Perusahaan/Organisasi
             </button>
           </div>
 
           <!-- Layanan 2 -->
-          <div class="relative p-8 rounded-3xl bg-white dark:bg-brand-card border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div class="p-8 rounded-3xl bg-white dark:bg-brand-card border border-sky-200/70 dark:border-slate-800 shadow-sm flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-6">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
-                  </svg>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-sky-300 text-xs font-bold">
-                  Harga kompetitif
-                </span>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold">Harga kompetitif</span>
               </div>
-              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">Website E-Commerce / Toko Online</h3>
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">Laman Toko / Penyedia Jasa Online</h3>
               <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                Solusi jualan online modern dengan katalog rapi, alur pemesanan simpel, dan siap berkembang sesuai kebutuhan toko.
+                Cocok untuk jualan produk maupun penawaran jasa dengan alur pemesanan yang jelas.
               </p>
               <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300 mb-8">
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                  <span>Katalog Produk & Kategori Rapi</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                  <span>Checkout via WhatsApp / Payment Gateway</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                  <span>Tampilan Mobile-First Nyaman</span>
-                </li>
+                <li>• Katalog produk atau daftar paket jasa</li>
+                <li>• Order langsung ke WhatsApp / pembayaran</li>
+                <li>• Tampilan nyaman di HP pembeli</li>
               </ul>
             </div>
-            <button type="button" onclick="selectServiceAndGo('E-Commerce')"
-                    class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-bold transition-colors shadow-sm">
-              Pesan E-Commerce
+            <button type="button" onclick="selectServiceAndGo('Laman Toko / Penyedia Jasa Online')"
+                    class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-sky-600 dark:bg-sky-400 dark:hover:bg-sky-300 text-white dark:text-slate-950 font-bold transition-colors">
+              Pesan Laman Toko / Jasa
             </button>
           </div>
 
-          <!-- Layanan 3: Undangan Digital / Resepsi -->
-          <div class="relative p-8 rounded-3xl bg-white dark:bg-brand-card border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between md:col-span-2 lg:col-span-1">
+          <!-- Layanan 3 -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-brand-card border border-sky-200/70 dark:border-slate-800 shadow-sm flex flex-col justify-between md:col-span-2 lg:col-span-1">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-6">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
-                  </svg>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-sky-300 text-xs font-bold">
-                  Layanan Baru
-                </span>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold">Layanan Baru</span>
               </div>
-              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">Undangan Digital / Resepsi</h3>
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">Undangan</h3>
               <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                Undangan web interaktif untuk pernikahan/kawinan, khitanan atau sunatan, tasyakuran, reuni, dan acara keluarga.
+                Undangan digital untuk pernikahan/kawinan, sunatan (khitanan), tasyakuran, dan acara keluarga.
               </p>
               <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300 mb-8">
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                  <span>Nama Tamu Dinamis, Countdown & Peta Lokasi</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                  <span>Galeri Foto, Rundown Acara & RSVP</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                  <span>Amplop / Kado Digital & Musik Latar</span>
-                </li>
+                <li>• Nama tamu dinamis, hitung mundur & peta</li>
+                <li>• Galeri foto, rundown acara & konfirmasi hadir</li>
+                <li>• Ucapan tamu & amplop/kado digital</li>
               </ul>
             </div>
-            <button type="button" onclick="selectServiceAndGo('Undangan Digital / Resepsi')"
-                    class="w-full py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold transition-colors shadow-sm">
-              Pesan Undangan Digital
+            <button type="button" onclick="selectServiceAndGo('Undangan')"
+                    class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold transition-colors">
+              Pesan Undangan
             </button>
           </div>
         </div>
       </div>
 
       <!-- Alur Pengerjaan -->
-      <div class="rounded-3xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 p-8 sm:p-10 shadow-sm">
+      <div class="rounded-3xl bg-white dark:bg-brand-card border border-sky-200/70 dark:border-slate-800 p-8 sm:p-10 shadow-sm">
         <div class="text-center max-w-xl mx-auto mb-10">
-          <span class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-sky-400">Proses Kerja</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-300">Proses Kerja</span>
           <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">4 Langkah Mudah Punya Website</h2>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
-            <span class="text-xs font-extrabold text-blue-700 dark:text-sky-400 tracking-wider">LANGKAH 01</span>
+          <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-slate-900/60 border border-sky-200/60 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-sky-600 dark:text-sky-300 tracking-wider">LANGKAH 01</span>
             <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Konsultasi Brief</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Diskusikan tujuan website, struktur halaman, serta referensi tampilan yang diinginkan.</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Sampaikan kebutuhan laman, toko/jasa, atau undangan Anda.</p>
           </div>
-          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
-            <span class="text-xs font-extrabold text-blue-700 dark:text-sky-400 tracking-wider">LANGKAH 02</span>
-            <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Desain & Layout</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Penyusunan antarmuka modern bernuansa brand atau tema acara Anda.</p>
+          <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-slate-900/60 border border-sky-200/60 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-sky-600 dark:text-sky-300 tracking-wider">LANGKAH 02</span>
+            <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Desain & Tata Letak</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Penyusunan tampilan yang bersih dan sesuai identitas atau acara.</p>
           </div>
-          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
-            <span class="text-xs font-extrabold text-blue-700 dark:text-sky-400 tracking-wider">LANGKAH 03</span>
-            <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Development & Uji</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Pembuatan kode bersih, uji kecepatan, serta memastikan tampilan rapi di semua perangkat.</p>
+          <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-slate-900/60 border border-sky-200/60 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-sky-600 dark:text-sky-300 tracking-wider">LANGKAH 03</span>
+            <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Pengerjaan & Uji</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Pengembangan kode ringan serta pengecekan di berbagai layar.</p>
           </div>
-          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
-            <span class="text-xs font-extrabold text-blue-700 dark:text-sky-400 tracking-wider">LANGKAH 04</span>
-            <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Launch & Support</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Website tayang secara online dengan dukungan teknis berkelanjutan dari tim kami.</p>
+          <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-slate-900/60 border border-sky-200/60 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-sky-600 dark:text-sky-300 tracking-wider">LANGKAH 04</span>
+            <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Tayang & Dukungan</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Website langsung online dengan bantuan teknis dari tim kami.</p>
           </div>
         </div>
       </div>
@@ -397,92 +288,81 @@
     <section id="page-portfolio" class="hidden space-y-20">
       <div>
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-sky-400">Karya Terpilih</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-300">Karya Terpilih</span>
           <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Portofolio Proyek</h2>
           <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-            Contoh website yang telah kami kembangkan serta kategori <strong>Undangan Digital / Resepsi</strong> yang segera membuka slot demo.
+            Contoh laman yang sudah tayang serta slot konsep untuk <strong>Undangan</strong>.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Portfolio 1: timang.or.id -->
-          <div class="group rounded-3xl overflow-hidden bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all flex flex-col">
-            <div class="relative bg-slate-100 dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 overflow-hidden">
+          <!-- Portfolio 1 -->
+          <div class="group rounded-3xl overflow-hidden bg-white dark:bg-brand-card border border-sky-200/70 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="relative bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 overflow-hidden">
               <img src="assets/timang.png" alt="Preview website timang.or.id"
                    class="w-full h-60 object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
-              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow">
-                Company / Organisation Profile
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-slate-900/90 text-white text-xs font-bold">
+                Laman Perusahaan/Organisasi
               </span>
             </div>
             <div class="p-7 flex-1 flex flex-col justify-between">
               <div>
                 <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">timang.or.id</h3>
                 <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                  Website profil organisasi untuk LSM Timang (Aceh) yang menampilkan program pemberdayaan masyarakat, area fokus, publikasi, serta dukungan multi-bahasa.
+                  Laman profil organisasi untuk LSM Timang (Aceh) dengan program pemberdayaan, publikasi, dan dukungan multi-bahasa.
                 </p>
               </div>
               <a href="https://timang.or.id" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold transition-colors">
-                <span>Kunjungi Website (timang.or.id)</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
-                </svg>
+                 class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-colors">
+                Kunjungi Website (timang.or.id)
               </a>
             </div>
           </div>
 
-          <!-- Portfolio 2: kapfzr.com -->
-          <div class="group rounded-3xl overflow-hidden bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all flex flex-col">
-            <div class="relative bg-slate-100 dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 overflow-hidden">
+          <!-- Portfolio 2 -->
+          <div class="group rounded-3xl overflow-hidden bg-white dark:bg-brand-card border border-sky-200/70 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="relative bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 overflow-hidden">
               <img src="assets/kap.png" alt="Preview website kapfzr.com"
                    class="w-full h-60 object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
-              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow">
-                Company Profile / Web Portal
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-slate-900/90 text-white text-xs font-bold">
+                Laman Perusahaan/Organisasi
               </span>
             </div>
             <div class="p-7 flex-1 flex flex-col justify-between">
               <div>
                 <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">kapfzr.com</h3>
                 <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                  Pengembangan website modern dan responsif untuk Ferizna dan Rekan (kapfzr.com) dengan navigasi layanan terstruktur serta pilihan bahasa ID/EN.
+                  Website modern dan responsif untuk Ferizna dan Rekan dengan navigasi layanan terstruktur serta pilihan bahasa ID/EN.
                 </p>
               </div>
               <a href="https://kapfzr.com" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-sm font-semibold transition-colors">
-                <span>Kunjungi Website (kapfzr.com)</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
-                </svg>
+                 class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-sky-600 dark:bg-sky-400 dark:hover:bg-sky-300 text-white dark:text-slate-950 text-sm font-semibold transition-colors">
+                Kunjungi Website (kapfzr.com)
               </a>
             </div>
           </div>
 
-          <!-- Portfolio 3: Undangan Digital / Resepsi (Belum ada contoh / Segera Hadir) -->
-          <div class="group rounded-3xl overflow-hidden bg-white dark:bg-brand-card border border-dashed border-slate-300 dark:border-slate-700 shadow-sm flex flex-col md:col-span-2 lg:col-span-1">
-            <div class="relative h-60 bg-slate-100 dark:bg-slate-900/80 border-b border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center p-6 text-center">
-              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-blue-700 text-white text-xs font-bold shadow">
-                Undangan Digital / Resepsi
+          <!-- Portfolio 3: Undangan (Belum ada contoh) -->
+          <div class="rounded-3xl overflow-hidden bg-white dark:bg-brand-card border border-dashed border-sky-300 dark:border-slate-700 shadow-sm flex flex-col md:col-span-2 lg:col-span-1">
+            <div class="relative h-60 bg-sky-50/80 dark:bg-slate-900/80 border-b border-dashed border-sky-300 dark:border-slate-700 flex flex-col items-center justify-center p-6 text-center">
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-sky-600 text-white text-xs font-bold">
+                Undangan
               </span>
-              <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-400 flex items-center justify-center mb-3">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
-                </svg>
-              </div>
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Portofolio Segera Hadir</span>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
-                Belum ada sampel tayang; bisa request konsep kustom untuk pernikahan, kawinan, atau sunatan.
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">Contoh Segera Hadir</span>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 max-w-xs">
+                Belum ada sampel tayang; terbuka untuk konsep undangan kawinan, nikahan, sunatan, dan acara keluarga.
               </p>
             </div>
             <div class="p-7 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">Undangan Kawinan, Nikah & Sunatan</h3>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">Undangan Digital & Resepsi</h3>
                 <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                  Mendukung halaman RSVP tamu, hitung mundur acara, peta lokasi, galeri, serta ucapan digital yang bisa disesuaikan dengan adat atau tema keluarga.
+                  Disesuaikan dengan tema acara, peta lokasi, jadwal resepsi, galeri, dan konfirmasi tamu.
                 </p>
               </div>
-              <button type="button" onclick="selectServiceAndGo('Undangan Digital / Resepsi')"
-                      class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold transition-colors">
-                <span>Request Konsep Undangan</span>
+              <button type="button" onclick="selectServiceAndGo('Undangan')"
+                      class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-colors">
+                Request Konsep Undangan
               </button>
             </div>
           </div>
@@ -492,134 +372,96 @@
       <!-- Kontak & Form Pemesanan -->
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
         <div class="lg:col-span-2 space-y-4">
-          <span class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-sky-400">Kontak Resmi</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-300">Kontak Resmi</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Hubungi Kami</h2>
           <p class="text-sm text-slate-600 dark:text-slate-400 pb-2 leading-relaxed">
-            Diskusikan kebutuhan website Anda bersama tim <strong>Rimba WebStudio</strong> melalui email resmi atau WhatsApp.
+            Konsultasi langsung dengan <strong>Rimba WebStudio</strong> melalui email atau WhatsApp.
           </p>
-
-          <a href="mailto:order@webrimba.my.id"
-             class="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500 transition-all shadow-sm">
-            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
-              </svg>
-            </div>
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">Pemesanan & Konsultasi</div>
-              <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">order@webrimba.my.id</div>
-            </div>
+          <a href="mailto:order@webrimba.my.id" class="block p-5 rounded-2xl bg-white dark:bg-brand-card border border-sky-200/70 dark:border-slate-800 hover:border-sky-500 transition-all">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Pemesanan & Konsultasi</div>
+            <div class="font-bold text-slate-900 dark:text-white">order@webrimba.my.id</div>
           </a>
-
-          <a href="mailto:support@webrimba.my.id"
-             class="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500 transition-all shadow-sm">
-            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">Bantuan Teknis & Klien</div>
-              <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">support@webrimba.my.id</div>
-            </div>
+          <a href="mailto:support@webrimba.my.id" class="block p-5 rounded-2xl bg-white dark:bg-brand-card border border-sky-200/70 dark:border-slate-800 hover:border-sky-500 transition-all">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Bantuan Teknis & Klien</div>
+            <div class="font-bold text-slate-900 dark:text-white">support@webrimba.my.id</div>
           </a>
-
-          <a href="https://wa.me/6281360038197" target="_blank" rel="noopener noreferrer"
-             class="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500 transition-all shadow-sm">
-            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">Telepon / WhatsApp</div>
-              <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">081360038197</div>
-            </div>
+          <a href="https://wa.me/6281360038197" target="_blank" rel="noopener noreferrer" class="block p-5 rounded-2xl bg-white dark:bg-brand-card border border-sky-200/70 dark:border-slate-800 hover:border-sky-500 transition-all">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">Telepon / WhatsApp</div>
+            <div class="font-bold text-slate-900 dark:text-white">081360038197</div>
           </a>
         </div>
 
-        <!-- Form Pemesanan -->
-        <div class="lg:col-span-3 p-8 rounded-3xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="lg:col-span-3 p-8 rounded-3xl bg-white dark:bg-brand-card border border-sky-200/70 dark:border-slate-800 shadow-sm">
           <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-6">Kirim Brief / Pesan Website</h3>
-          <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4 scroll-mt-28">
+          <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4 scroll-mt-32">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-sm font-semibold mb-1.5" for="nama">Nama Lengkap</label>
                 <input id="nama" type="text" required placeholder="Contoh: Budi Santoso" oninput="updateMailtoLink()"
-                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-sky-50/40 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
               <div>
                 <label class="block text-sm font-semibold mb-1.5" for="kontak">Email / Nomor WhatsApp</label>
                 <input id="kontak" type="text" required placeholder="nama@email.com / 0812..." oninput="updateMailtoLink()"
-                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-sky-50/40 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
               </div>
             </div>
             <div>
               <label class="block text-sm font-semibold mb-1.5" for="layanan">Pilih Layanan</label>
               <select id="layanan" onchange="updateMailtoLink()"
-                      class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                <option value="Company / Organisation Profile">Company / Organisation Profile</option>
-                <option value="E-Commerce">E-Commerce</option>
-                <option value="Undangan Digital / Resepsi">Undangan Digital / Resepsi (Nikahan, Kawinan, Sunatan)</option>
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-sky-50/40 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option value="Laman Perusahaan/Organisasi">Laman Perusahaan/Organisasi</option>
+                <option value="Laman Toko / Penyedia Jasa Online">Laman Toko / Penyedia Jasa Online</option>
+                <option value="Undangan">Undangan (Nikahan, Kawinan, Sunatan, dll.)</option>
               </select>
             </div>
             <div>
               <label class="block text-sm font-semibold mb-1.5" for="pesan">Pesan / Kebutuhan Website</label>
-              <textarea id="pesan" rows="4" required placeholder="Ceritakan singkat tentang website atau jenis acara yang ingin dibuat..." oninput="updateMailtoLink()"
-                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+              <textarea id="pesan" rows="4" required placeholder="Ceritakan singkat tentang laman, toko/jasa, atau undangan yang ingin dibuat..." oninput="updateMailtoLink()"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-sky-50/40 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
             </div>
             <div class="flex flex-col sm:flex-row gap-3 pt-2">
               <button type="submit"
-                      class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold transition-colors shadow-sm">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>
-                </svg>
+                      class="flex-1 py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold transition-colors shadow-sm">
                 Kirim via WhatsApp
               </button>
               <a id="btn-mailto" href="mailto:order@webrimba.my.id?subject=Order%20Website%20-%20Rimba%20WebStudio" onclick="updateMailtoLink()"
-                 class="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-sky-300 font-bold border border-slate-200 dark:border-slate-700 transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
-                </svg>
+                 class="inline-flex items-center justify-center py-3.5 px-6 rounded-xl bg-sky-50 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 text-sky-700 dark:text-sky-300 font-bold border border-sky-200 dark:border-slate-700 transition-colors">
                 Kirim via Email
               </a>
             </div>
           </form>
-          <div id="form-success" role="status" aria-live="polite" class="hidden mt-4 p-4 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-sky-200 text-sm font-medium">
+          <div id="form-success" role="status" aria-live="polite" class="hidden mt-4 p-4 rounded-xl bg-sky-50 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-200 text-sm font-medium">
             Terima kasih! Aplikasi pesan sedang dibuka untuk mengirimkan brief Anda ke Rimba WebStudio.
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-brand-card mt-16">
+  <footer class="border-t border-sky-200/70 dark:border-slate-800 bg-white dark:bg-brand-card mt-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <img src="assets/logo.png" alt="Rimba WebStudio" class="h-12 w-auto object-contain rounded"
+        <img src="assets/logo.png" alt="Rimba WebStudio" class="h-14 w-auto object-contain rounded"
              onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');" />
-        <span id="footer-logo-fallback" class="hidden font-bold text-sm text-blue-700 dark:text-sky-400">Rimba WebStudio</span>
+        <span id="footer-logo-fallback" class="hidden font-bold text-sm text-sky-600 dark:text-sky-300">Rimba WebStudio</span>
         <span class="text-sm text-slate-600 dark:text-slate-400">© 2026 Rimba WebStudio</span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-        <a href="mailto:order@webrimba.my.id" class="hover:text-blue-700 dark:hover:text-sky-400 transition-colors">order@webrimba.my.id</a>
+        <a href="mailto:order@webrimba.my.id" class="hover:text-sky-600 dark:hover:text-sky-300">order@webrimba.my.id</a>
         <span>•</span>
-        <a href="mailto:support@webrimba.my.id" class="hover:text-blue-700 dark:hover:text-sky-400 transition-colors">support@webrimba.my.id</a>
+        <a href="mailto:support@webrimba.my.id" class="hover:text-sky-600 dark:hover:text-sky-300">support@webrimba.my.id</a>
         <span>•</span>
-        <a href="https://wa.me/6281360038197" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 dark:hover:text-sky-400 transition-colors">WA: 081360038197</a>
+        <a href="https://wa.me/6281360038197" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-300">WA: 081360038197</a>
       </div>
     </div>
   </footer>
 
   <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/6281360038197" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Rimba WebStudio"
-     class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-blue-700 hover:bg-blue-800 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-bold shadow-lg transition-transform hover:scale-105">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>
-    </svg>
-    <span class="hidden sm:inline text-sm">WhatsApp</span>
+     class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-bold shadow-lg transition-transform hover:scale-105">
+    <span class="text-sm">WhatsApp</span>
   </a>
 
   <script>
@@ -631,10 +473,10 @@
       const mnavHome = document.getElementById('mnav-home');
       const mnavPortfolio = document.getElementById('mnav-portfolio');
 
-      const activeClass = 'px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-blue-700 text-white shadow-sm';
-      const inactiveClass = 'px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800';
-      const mActiveClass = 'w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-700 text-white';
-      const mInactiveClass = 'w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800';
+      const activeClass = 'px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-sky-600 text-white shadow-sm';
+      const inactiveClass = 'px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800';
+      const mActiveClass = 'w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 text-white';
+      const mInactiveClass = 'w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800';
 
       if (page === 'home') {
         home.classList.remove('hidden');
