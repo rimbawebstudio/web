@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rimba WebStudio — Jasa Pembuatan Website Company Profile & E-Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#090d16',
+              card: '#111827',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-brand-dark dark:text-slate-100 transition-colors duration-300 font-sans antialiased">
+
+  <!-- Navbar Sticky -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-brand-card/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-24">
+        <!-- Logo Diperbesar -->
+        <button onclick="showPage('home')" class="flex items-center gap-3 focus:outline-none py-1">
+          <img src="assets/logo.png" alt="Rimba WebStudio"
+               class="h-16 md:h-20 w-auto object-contain rounded-lg transition-transform hover:scale-[1.02]"
+               onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');" />
+          <span id="logo-fallback" class="hidden font-extrabold text-2xl tracking-tight text-blue-700 dark:text-sky-400">
+            Rimba <span class="text-slate-900 dark:text-white">WebStudio</span>
+          </span>
+        </button>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-2">
+          <button id="nav-home" onclick="showPage('home')"
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-blue-700 text-white shadow-sm">
+            Beranda & Layanan
+          </button>
+          <button id="nav-portfolio" onclick="showPage('portfolio')"
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Portofolio & Kontak
+          </button>
+          <div class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1"></div>
+          <button onclick="toggleDarkMode()" aria-label="Toggle Dark Mode"
+                  class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-sky-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+            </svg>
+            <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
+            </svg>
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Buttons -->
+        <div class="flex md:hidden items-center gap-2">
+          <button onclick="toggleDarkMode()" aria-label="Toggle Dark Mode"
+                  class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-sky-300">
+            <svg id="icon-moon-mobile" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+            </svg>
+            <svg id="icon-sun-mobile" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
+            </svg>
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="Buka Menu"
+                  class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+        <button onclick="showPage('home'); toggleMobileMenu();"
+                class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-700 text-white">
+          Beranda & Layanan
+        </button>
+        <button onclick="showPage('portfolio'); toggleMobileMenu();"
+                class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          Portofolio & Kontak
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+    <!-- ==================== HALAMAN 1: BERANDA & LAYANAN ==================== -->
+    <section id="page-home" class="space-y-20">
+      <!-- Hero Section (Netral + Aksen Biru Terukur) -->
+      <div class="relative overflow-hidden rounded-[2rem] bg-white dark:bg-brand-card border border-slate-200/90 dark:border-slate-800 p-8 sm:p-12 lg:p-14 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/70 dark:border-blue-800/70 text-blue-700 dark:text-sky-300 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-sky-400"></span>
+              Menerima Proyek Company Profile & E-Commerce
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-[1.15] tracking-tight text-slate-900 dark:text-white">
+              Wujudkan Website Profesional untuk Brand & Organisasi Anda
+            </h1>
+            <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+              <strong>Rimba WebStudio</strong> merancang dan mengembangkan website cepat, responsif, dan berstandar modern dengan harga kompetitif agar institusi maupun bisnis Anda tampil kredibel.
+            </p>
+            <div class="flex flex-wrap gap-3.5 pt-2">
+              <button onclick="showPage('portfolio')"
+                      class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold transition-all shadow-sm">
+                Lihat Portofolio
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+                </svg>
+              </button>
+              <a href="https://wa.me/6281360038197" target="_blank" rel="noopener"
+                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold border border-slate-200 dark:border-slate-700 transition-all">
+                <svg class="w-4 h-4 text-blue-700 dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>
+                </svg>
+                Konsultasi WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Highlight Panel -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider mb-4">
+                <span>Fokus Pengembangan</span>
+                <span class="text-blue-700 dark:text-sky-400">2026</span>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-brand-card border border-slate-200/70 dark:border-slate-800">
+                  <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white">Company / Organisation Profile</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Lembaga, NGO, Firma & Perusahaan</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-brand-card border border-slate-200/70 dark:border-slate-800">
+                  <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white">E-Commerce / Toko Online</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Katalog Modern & Checkout Cepat</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>Dukungan Teknis Resmi</span>
+                <span class="font-semibold text-slate-800 dark:text-slate-200">support@webrimba.my.id</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Keunggulan (Ikon SVG Monokromatik) -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-sky-400">Standar Kualitas</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Mengapa Memilih Rimba WebStudio?</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">Kami memadukan estetika desain yang bersih dengan performa teknis yang ringan dan handal.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="group p-6 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/60 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center mb-5 group-hover:bg-blue-700 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Desain Responsif</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Tampilan proporsional dan nyaman diakses di ponsel, tablet, maupun layar desktop.</p>
+          </div>
+
+          <div class="group p-6 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/60 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center mb-5 group-hover:bg-blue-700 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Cepat & SEO-Friendly</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Struktur kode ringan dan ramah mesin pencari agar mudah ditemukan calon klien.</p>
+          </div>
+
+          <div class="group p-6 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/60 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center mb-5 group-hover:bg-blue-700 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Mudah Dikelola</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Konten teks, gambar, dan katalog produk dirancang rapi agar mudah diperbarui.</p>
+          </div>
+
+          <div class="group p-6 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/60 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center mb-5 group-hover:bg-blue-700 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Dukungan Penuh</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Pendampingan teknis dan maintenance melalui <strong>support@webrimba.my.id</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Paket Layanan (Dengan Label Harga Kompetitif) -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-sky-400">Layanan Utama</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Fokus Layanan Kami</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">Pengembangan terarah untuk dua kategori website dengan penawaran harga kompetitif.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Layanan 1 -->
+          <div class="relative p-8 sm:p-10 rounded-3xl bg-white dark:bg-brand-card border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-sky-300 text-xs font-bold">
+                  Harga kompetitif
+                </span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">Company / Organisation Profile</h3>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                Cocok untuk perusahaan, lembaga/NGO, firma konsultan, dan organisasi yang membutuhkan identitas digital profesional dengan harga kompetitif sesuai ruang lingkup.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300 mb-8">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                  <span>Halaman Profil, Visi Misi, Program/Layanan & Tim</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                  <span>Integrasi Formulir Kontak & Tombol WhatsApp</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                  <span>Desain Profesional Sesuai Identitas Brand</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                  <span>Dukungan Multi-Bahasa (ID / EN Opsional)</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="selectServiceAndGo('Company / Organisation Profile')"
+                    class="w-full py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold transition-colors shadow-sm">
+              Pesan Company Profile
+            </button>
+          </div>
+
+          <!-- Layanan 2 -->
+          <div class="relative p-8 sm:p-10 rounded-3xl bg-white dark:bg-brand-card border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-sky-300 text-xs font-bold">
+                  Harga kompetitif
+                </span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">Website E-Commerce / Toko Online</h3>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                Solusi jualan online modern dengan tampilan katalog rapi, alur pemesanan simpel, dan harga kompetitif yang siap berkembang sesuai kebutuhan toko.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300 mb-8">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                  <span>Katalog Produk & Kategori Rapi</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                  <span>Checkout Langsung via WhatsApp / Payment Gateway</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                  <span>Tampilan Mobile-First Nyaman untuk Pembeli</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-blue-700 dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                  <span>Mudah Tambah & Update Produk</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="selectServiceAndGo('E-Commerce')"
+                    class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-bold transition-colors shadow-sm">
+              Pesan E-Commerce
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alur Pengerjaan -->
+      <div class="rounded-3xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 p-8 sm:p-10 shadow-sm">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-sky-400">Proses Kerja</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">4 Langkah Mudah Punya Website</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-blue-700 dark:text-sky-400 tracking-wider">LANGKAH 01</span>
+            <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Konsultasi Brief</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Diskusikan tujuan website, struktur halaman, serta referensi tampilan yang diinginkan.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-blue-700 dark:text-sky-400 tracking-wider">LANGKAH 02</span>
+            <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Desain & Layout</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Penyusunan antarmuka modern bernuansa brand Anda agar siap ditinjau bersama.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-blue-700 dark:text-sky-400 tracking-wider">LANGKAH 03</span>
+            <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Development & Uji</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Pembuatan kode bersih, uji kecepatan, serta memastikan tampilan rapi di semua perangkat.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-blue-700 dark:text-sky-400 tracking-wider">LANGKAH 04</span>
+            <h3 class="font-bold text-slate-900 dark:text-white mt-2 mb-1">Launch & Support</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Website tayang secara online dengan dukungan teknis berkelanjutan dari tim kami.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: PORTOFOLIO & KONTAK ==================== -->
+    <section id="page-portfolio" class="hidden space-y-20">
+      <!-- Portofolio (Tanpa Filter - Kedua Proyek Tampil Bersama) -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-sky-400">Karya Terpilih</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Portofolio Proyek</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            Dua contoh website yang telah kami kembangkan untuk kategori <strong>Company / Organisation Profile</strong> dan <strong>E-Commerce</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Portfolio 1: timang.or.id -->
+          <div class="group rounded-3xl overflow-hidden bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all flex flex-col">
+            <div class="relative bg-slate-100 dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 overflow-hidden">
+              <img src="assets/timang.png" alt="Preview website timang.or.id"
+                   class="w-full h-60 object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow">
+                Company / Organisation Profile
+              </span>
+            </div>
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">timang.or.id</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                  Website profil organisasi untuk LSM Timang (Aceh) yang menampilkan program pemberdayaan masyarakat, area fokus, publikasi, serta dukungan multi-bahasa.
+                </p>
+              </div>
+              <a href="https://timang.or.id" target="_blank" rel="noopener"
+                 class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold transition-colors">
+                <span>Kunjungi Website (timang.or.id)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Portfolio 2: kapfzr.com -->
+          <div class="group rounded-3xl overflow-hidden bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all flex flex-col">
+            <div class="relative bg-slate-100 dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 overflow-hidden">
+              <img src="assets/kap.png" alt="Preview website kapfzr.com"
+                   class="w-full h-60 object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
+              <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow">
+                E-Commerce
+              </span>
+            </div>
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">kapfzr.com</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                  Pengembangan website modern dan responsif untuk Ferizna dan Rekan (kapfzr.com) dengan navigasi layanan terstruktur serta pilihan bahasa ID/EN.
+                </p>
+              </div>
+              <a href="https://kapfzr.com" target="_blank" rel="noopener"
+                 class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-sm font-semibold transition-colors">
+                <span>Kunjungi Website (kapfzr.com)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontak & Form Pemesanan -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+        <!-- Info Kontak (Ikon Monokromatik) -->
+        <div class="lg:col-span-2 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-sky-400">Kontak Resmi</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Hubungi Kami</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 pb-2 leading-relaxed">
+            Diskusikan kebutuhan website Anda bersama tim <strong>Rimba WebStudio</strong> melalui email resmi atau WhatsApp.
+          </p>
+
+          <a href="mailto:order@webrimba.my.id"
+             class="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500 transition-all shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">Pemesanan & Konsultasi</div>
+              <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">order@webrimba.my.id</div>
+            </div>
+          </a>
+
+          <a href="mailto:support@webrimba.my.id"
+             class="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500 transition-all shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">Bantuan Teknis & Klien</div>
+              <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">support@webrimba.my.id</div>
+            </div>
+          </a>
+
+          <a href="https://wa.me/6281360038197" target="_blank" rel="noopener"
+             class="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 hover:border-blue-500 transition-all shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">Telepon / WhatsApp</div>
+              <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">081360038197</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Form Pemesanan -->
+        <div class="lg:col-span-3 p-8 rounded-3xl bg-white dark:bg-brand-card border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-6">Kirim Brief / Pesan Website</h3>
+          <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold mb-1.5" for="nama">Nama Lengkap</label>
+                <input id="nama" type="text" required placeholder="Contoh: Budi Santoso" oninput="updateMailtoLink()"
+                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1.5" for="kontak">Email / Nomor WhatsApp</label>
+                <input id="kontak" type="text" required placeholder="nama@email.com / 0812..." oninput="updateMailtoLink()"
+                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1.5" for="layanan">Pilih Layanan</label>
+              <select id="layanan" onchange="updateMailtoLink()"
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="Company / Organisation Profile">Company / Organisation Profile</option>
+                <option value="E-Commerce">E-Commerce</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1.5" for="pesan">Pesan / Kebutuhan Website</label>
+              <textarea id="pesan" rows="4" required placeholder="Ceritakan singkat tentang website yang ingin Anda buat..." oninput="updateMailtoLink()"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit"
+                      class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold transition-colors shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>
+                </svg>
+                Kirim via WhatsApp
+              </button>
+              <a id="btn-mailto" href="mailto:order@webrimba.my.id?subject=Order%20Website%20-%20Rimba%20WebStudio" onclick="updateMailtoLink()"
+                 class="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-sky-300 font-bold border border-slate-200 dark:border-slate-700 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+                </svg>
+                Kirim via Email
+              </a>
+            </div>
+          </form>
+          <div id="form-success" class="hidden mt-4 p-4 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-sky-200 text-sm font-medium">
+            Terima kasih! Aplikasi pesan/email sedang dibuka untuk mengirimkan brief Anda ke Rimba WebStudio.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-brand-card mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.png" alt="Rimba WebStudio" class="h-12 w-auto object-contain rounded" />
+        <span class="text-sm text-slate-600 dark:text-slate-400">© 2026 Rimba WebStudio</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+        <a href="mailto:order@webrimba.my.id" class="hover:text-blue-700 dark:hover:text-sky-400 transition-colors">order@webrimba.my.id</a>
+        <span>•</span>
+        <a href="mailto:support@webrimba.my.id" class="hover:text-blue-700 dark:hover:text-sky-400 transition-colors">support@webrimba.my.id</a>
+        <span>•</span>
+        <a href="https://wa.me/6281360038197" target="_blank" rel="noopener" class="hover:text-blue-700 dark:hover:text-sky-400 transition-colors">WA: 081360038197</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button (Monokromatik) -->
+  <a href="https://wa.me/6281360038197" target="_blank" rel="noopener" aria-label="Chat WhatsApp Rimba WebStudio"
+     class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-blue-700 hover:bg-blue-800 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-bold shadow-lg transition-transform hover:scale-105">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>
+    </svg>
+    <span class="hidden sm:inline text-sm">WhatsApp</span>
+  </a>
+
+  <script>
+    function showPage(page) {
+      const home = document.getElementById('page-home');
+      const portfolio = document.getElementById('page-portfolio');
+      const navHome = document.getElementById('nav-home');
+      const navPortfolio = document.getElementById('nav-portfolio');
+
+      const activeClass = 'px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-blue-700 text-white shadow-sm';
+      const inactiveClass = 'px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800';
+
+      if (page === 'home') {
+        home.classList.remove('hidden');
+        portfolio.classList.add('hidden');
+        navHome.className = activeClass;
+        navPortfolio.className = inactiveClass;
+      } else {
+        home.classList.add('hidden');
+        portfolio.classList.remove('hidden');
+        navPortfolio.className = activeClass;
+        navHome.className = inactiveClass;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectServiceAndGo(serviceName) {
+      document.getElementById('layanan').value = serviceName;
+      updateMailtoLink();
+      showPage('portfolio');
+      setTimeout(() => {
+        document.getElementById('contact-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 200);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon-mobile').classList.toggle('hidden', isDark);
+      document.getElementById('icon-sun-mobile').classList.toggle('hidden', !isDark);
+    }
+
+    function updateMailtoLink() {
+      const nama = document.getElementById('nama').value.trim();
+      const kontak = document.getElementById('kontak').value.trim();
+      const layanan = document.getElementById('layanan').value;
+      const pesan = document.getElementById('pesan').value.trim();
+
+      const subject = encodeURIComponent(`Order Website - ${layanan}${nama ? ' (' + nama + ')' : ''}`);
+      const body = encodeURIComponent(
+        `Halo Rimba WebStudio,\n\nNama: ${nama || '-'}\nKontak: ${kontak || '-'}\nLayanan: ${layanan}\n\nKebutuhan Website:\n${pesan || '-'}`
+      );
+      document.getElementById('btn-mailto').href = `mailto:order@webrimba.my.id?subject=${subject}&body=${body}`;
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const kontak = document.getElementById('kontak').value.trim();
+      const layanan = document.getElementById('layanan').value;
+      const pesan = document.getElementById('pesan').value.trim();
+
+      const text = encodeURIComponent(
+        `Halo Rimba WebStudio,\n\nNama: ${nama}\nKontak: ${kontak}\nLayanan: ${layanan}\nKebutuhan: ${pesan}`
+      );
+      document.getElementById('form-success').classList.remove('hidden');
+      window.open(`https://wa.me/6281360038197?text=${text}`, '_blank', 'noopener');
+    }
+
+    updateMailtoLink();
+  </script>
+</body>
+</html>
