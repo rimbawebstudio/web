@@ -30,17 +30,17 @@
 </head>
 <body class="bg-gradient-to-b from-sky-50/80 via-white to-sky-50/40 text-slate-800 dark:from-brand-dark dark:via-brand-dark dark:to-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased">
 
-  <!-- Navbar Sticky (Ramping) -->
-  <header class="sticky top-0 z-50 bg-white/95 dark:bg-brand-card/95 backdrop-blur-md border-b border-sky-200/70 dark:border-slate-800 shadow-[0_4px_20px_-12px_rgba(2,132,199,0.25)]">
+  <!-- Navbar Sticky (Warna disamakan dengan mode terang) -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-white/95 backdrop-blur-md border-b border-sky-200/70 dark:border-sky-200/70 shadow-[0_4px_20px_-12px_rgba(2,132,199,0.25)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <!-- Logo Kiri Atas (Proporsional) -->
         <button type="button" onclick="showPage('home')" class="flex items-center gap-3 focus:outline-none py-0.5 group">
           <img src="assets/logo.png" alt="Rimba WebStudio"
-               class="h-14 md:h-16 w-auto object-contain rounded-xl dark:bg-white dark:p-1 transition-transform duration-300 group-hover:scale-[1.03]"
+               class="h-14 md:h-16 w-auto object-contain rounded-xl transition-transform duration-300 group-hover:scale-[1.03]"
                onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');" />
-          <span id="logo-fallback" class="hidden font-extrabold text-xl md:text-2xl tracking-tight text-sky-600 dark:text-sky-300">
-            Rimba <span class="text-slate-900 dark:text-white">WebStudio</span>
+          <span id="logo-fallback" class="hidden font-extrabold text-xl md:text-2xl tracking-tight text-sky-600">
+            Rimba <span class="text-slate-900">WebStudio</span>
           </span>
         </button>
 
@@ -51,12 +51,12 @@
             Beranda & Layanan
           </button>
           <button type="button" id="nav-portfolio" onclick="showPage('portfolio')"
-                  class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800">
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-700 hover:bg-sky-50">
             Portofolio & Kontak
           </button>
-          <div class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1"></div>
+          <div class="w-px h-6 bg-slate-200 mx-1"></div>
           <button type="button" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode"
-                  class="p-2.5 rounded-xl bg-sky-50 dark:bg-slate-800 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-slate-700 transition-colors">
+                  class="p-2.5 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 transition-colors">
             <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
             </svg>
@@ -69,7 +69,7 @@
         <!-- Mobile Menu Buttons -->
         <div class="flex md:hidden items-center gap-2">
           <button type="button" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode"
-                  class="p-2.5 rounded-xl bg-sky-50 dark:bg-slate-800 text-sky-700 dark:text-sky-300">
+                  class="p-2.5 rounded-xl bg-sky-50 text-sky-700">
             <svg id="icon-moon-mobile" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
             </svg>
@@ -78,7 +78,7 @@
             </svg>
           </button>
           <button type="button" onclick="toggleMobileMenu()" aria-label="Buka Menu" aria-expanded="false" id="mobile-menu-btn"
-                  class="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800">
+                  class="p-2.5 rounded-xl text-slate-700 hover:bg-sky-50">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
@@ -87,13 +87,13 @@
       </div>
 
       <!-- Mobile Dropdown -->
-      <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+      <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 border-t border-slate-100 pt-3">
         <button type="button" id="mnav-home" onclick="showPage('home'); toggleMobileMenu(false);"
                 class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 text-white">
           Beranda & Layanan
         </button>
         <button type="button" id="mnav-portfolio" onclick="showPage('portfolio'); toggleMobileMenu(false);"
-                class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800">
+                class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50">
           Portofolio & Kontak
         </button>
       </div>
@@ -471,21 +471,21 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-sky-200/70 dark:border-slate-800 bg-white dark:bg-brand-card mt-12">
+  <!-- Footer (Warna disamakan dengan mode terang) -->
+  <footer class="border-t border-sky-200/70 dark:border-sky-200/70 bg-white dark:bg-white mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <img src="assets/logo.png" alt="Rimba WebStudio" class="h-14 w-auto object-contain rounded-lg dark:bg-white dark:p-1"
+        <img src="assets/logo.png" alt="Rimba WebStudio" class="h-14 w-auto object-contain rounded-lg"
              onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');" />
-        <span id="footer-logo-fallback" class="hidden font-bold text-sm text-sky-600 dark:text-sky-300">Rimba WebStudio</span>
-        <span class="text-sm text-slate-600 dark:text-slate-400">© 2026 Rimba WebStudio</span>
+        <span id="footer-logo-fallback" class="hidden font-bold text-sm text-sky-600">Rimba WebStudio</span>
+        <span class="text-sm text-slate-600">© 2026 Rimba WebStudio</span>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-        <a href="mailto:order@webrimba.my.id" class="hover:text-sky-600 dark:hover:text-sky-300">order@webrimba.my.id</a>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-600">
+        <a href="mailto:order@webrimba.my.id" class="hover:text-sky-600">order@webrimba.my.id</a>
         <span>•</span>
-        <a href="mailto:support@webrimba.my.id" class="hover:text-sky-600 dark:hover:text-sky-300">support@webrimba.my.id</a>
+        <a href="mailto:support@webrimba.my.id" class="hover:text-sky-600">support@webrimba.my.id</a>
         <span>•</span>
-        <a href="https://wa.me/6281360038197" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-300">WA: 081360038197</a>
+        <a href="https://wa.me/6281360038197" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600">WA: 081360038197</a>
       </div>
     </div>
   </footer>
@@ -506,9 +506,9 @@
       const mnavPortfolio = document.getElementById('mnav-portfolio');
 
       const activeClass = 'px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-sky-600 text-white shadow-sm shadow-sky-600/25';
-      const inactiveClass = 'px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800';
+      const inactiveClass = 'px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-700 hover:bg-sky-50';
       const mActiveClass = 'w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 text-white';
-      const mInactiveClass = 'w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800';
+      const mInactiveClass = 'w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50';
 
       if (page === 'home') {
         home.classList.remove('hidden');
